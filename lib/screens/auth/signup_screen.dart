@@ -6,6 +6,8 @@ import '../../l10n/app_localizations.dart';
 import '../../models/user_role.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/firebase_service.dart';
+import '../../widgets/app_logo.dart';
+import '../../widgets/responsive_container.dart';
 
 class SignupScreen extends StatefulWidget {
   final UserRole role;
@@ -79,15 +81,18 @@ class _SignupScreenState extends State<SignupScreen> {
       appBar: AppBar(title: Text(t.createAccount)),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _form,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 8),
-                TextFormField(
-                  controller: _name,
+          child: ResponsiveContainer(
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: _form,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 16),
+                  const Center(child: AppLogo(size: 120)),
+                  const SizedBox(height: 28),
+                  TextFormField(
+                    controller: _name,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     labelText: isPharmacy ? t.pharmacyName : t.name,
@@ -183,6 +188,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: Text(t.alreadyHaveAccount),
                 ),
               ],
+              ),
             ),
           ),
         ),

@@ -19,7 +19,9 @@ Future<bool> _resolveLogoAsset() {
 class AppLogo extends StatelessWidget {
   final double size;
   final bool showName;
-  const AppLogo({super.key, this.size = 72, this.showName = true});
+  // The brand image already contains the "Dwac" + "دوائك" wordmark, so the
+  // text under the logo is off by default to avoid duplication.
+  const AppLogo({super.key, this.size = 72, this.showName = false});
 
   @override
   Widget build(BuildContext context) {

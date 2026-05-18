@@ -2,16 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Brand palette extracted from the Dwac logo.
-  static const brandBlue = Color(0xFF2273C7); // capsule + arabic ك
-  static const brandGreen = Color(0xFF4FA940); // capsule + cross + leaf
-  static const brandTeal = Color(0xFF1F8DA8); // gradient sweet spot
+  // Official Dwac brand palette.
+  static const brandBlue = Color(0xFF0A73D9);      // main blue (primary)
+  static const brandBlueDark = Color(0xFF0057B8);  // dark blue (depth)
+  static const brandGreen = Color(0xFF18B52B);     // main green (secondary)
+  static const brandGreenLight = Color(0xFF6EDB1F);// light green (accent)
+  static const brandWhite = Color(0xFFFFFFFF);
+  static const brandBgGray = Color(0xFFF3F3F3);    // light gray surface
 
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
       seedColor: brandBlue,
       brightness: Brightness.light,
-    ).copyWith(secondary: brandGreen);
+    ).copyWith(
+      primary: brandBlue,
+      onPrimary: brandWhite,
+      secondary: brandGreen,
+      onSecondary: brandWhite,
+      tertiary: brandGreenLight,
+      surface: brandWhite,
+      surfaceContainerLowest: brandWhite,
+      surfaceContainerLow: brandBgGray,
+      surfaceContainer: brandBgGray,
+    );
     return _base(scheme, Brightness.light);
   }
 
@@ -19,7 +32,11 @@ class AppTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: brandBlue,
       brightness: Brightness.dark,
-    ).copyWith(secondary: brandGreen);
+    ).copyWith(
+      primary: brandBlue,
+      secondary: brandGreen,
+      tertiary: brandGreenLight,
+    );
     return _base(scheme, Brightness.dark);
   }
 

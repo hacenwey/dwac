@@ -26,9 +26,9 @@ class RoleSelectScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 8),
-              const Center(child: AppLogo(size: 80)),
-              const SizedBox(height: 8),
+              const SizedBox(height: 16),
+              const Center(child: AppLogo(size: 160)),
+              const SizedBox(height: 12),
               Center(
                 child: Text(
                   t.tagline,
@@ -37,12 +37,7 @@ class RoleSelectScreen extends StatelessWidget {
                       ),
                 ),
               ),
-              const SizedBox(height: 32),
-              Text(
-                t.selectRole,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 40),
               _RoleCard(
                 icon: Icons.person_outline_rounded,
                 title: t.roleCustomer,

@@ -8,7 +8,7 @@ class SettingsProvider extends ChangeNotifier {
   ThemeMode _themeMode;
 
   SettingsProvider(this._store)
-      : _locale = Locale(_store.savedLocale ?? 'fr'),
+      : _locale = Locale(_store.savedLocale ?? 'ar'),
         _themeMode = _parse(_store.savedThemeMode);
 
   static ThemeMode _parse(String? s) {

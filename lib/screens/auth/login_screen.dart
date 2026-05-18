@@ -6,6 +6,8 @@ import '../../l10n/app_localizations.dart';
 import '../../models/user_role.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/firebase_service.dart';
+import '../../widgets/app_logo.dart';
+import '../../widgets/responsive_container.dart';
 
 class LoginScreen extends StatefulWidget {
   final UserRole role;
@@ -77,18 +79,16 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(title: Text('${t.login} · ${_roleLabel(t)}')),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _form,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 8),
-                Text(
-                  t.welcome,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                const SizedBox(height: 32),
+          child: ResponsiveContainer(
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: _form,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 24),
+                  const Center(child: AppLogo(size: 140)),
+                  const SizedBox(height: 40),
                 TextFormField(
                   controller: _phone,
                   keyboardType: TextInputType.phone,
@@ -174,6 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
               ],
+              ),
             ),
           ),
         ),
