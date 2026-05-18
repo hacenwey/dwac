@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// ============================================================================
+//  DWAC — DEV / MVP RULES
+// ----------------------------------------------------------------------------
+//  Auth model: the app uses a custom phone+password scheme stored *inside*
+//  Firestore (collection `users`, field `passwordHash`, PBKDF2-HMAC-SHA256).
+//  There is NO Firebase Auth, so `request.auth` is always null and rules
+//  CANNOT enforce per-user permissions.
+//
+//  These rules are therefore permissive on purpose — fine for a prototype
+//  but NOT for production. Two upgrade paths for hardening, both documented
+//  in README.md:
+//
+//    1. Move signIn/signUp into a Cloud Function that mints a Firebase
+//       Auth custom token. Once the client signs in with that token,
+//       request.auth.uid becomes available and the rules below can be
+//       tightened to per-role / per-owner checks.
+//
+//    2. Or, keep client-side custom auth but gate writes through Cloud
+//       Functions (callable) instead of direct Firestore writes.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Anyone with the Firebase config (i.e. anyone running the app) can read
+    // and write. Only `passwordHash` field is "sensitive" — see README for
+    // hardening notes.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
