@@ -62,9 +62,10 @@ class _SplashScreenState extends State<SplashScreen>
               opacity: _fade,
               child: Text(
                 t.tagline,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18,
                     ),
               ),
             ),

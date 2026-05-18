@@ -36,9 +36,10 @@ class RoleSelectScreen extends StatelessWidget {
                   child: Text(
                     t.tagline,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18,
                         ),
                   ),
                 ),
