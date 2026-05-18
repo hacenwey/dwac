@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/medicine_request.dart';
+import '../theme/app_theme.dart';
 
 class StatusChip extends StatelessWidget {
   final RequestStatus status;
@@ -9,47 +10,56 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final t = AppLocalizations.of(context)!;
     late final String label;
-    late final Color bg;
-    late final Color fg;
+    late final Color color; // accent (used for dot + text)
     switch (status) {
       case RequestStatus.pending:
         label = t.statusPending;
-        bg = scheme.surfaceContainerHighest;
-        fg = scheme.onSurfaceVariant;
+        color = Colors.grey.shade600;
         break;
       case RequestStatus.underReview:
         label = t.statusUnderReview;
-        bg = scheme.tertiaryContainer;
-        fg = scheme.onTertiaryContainer;
+        color = AppTheme.brandGreenLight;
         break;
       case RequestStatus.responded:
         label = t.statusResponded;
-        bg = scheme.secondaryContainer;
-        fg = scheme.onSecondaryContainer;
+        color = AppTheme.brandGreen;
         break;
       case RequestStatus.validated:
         label = t.statusValidated;
-        bg = scheme.primaryContainer;
-        fg = scheme.onPrimaryContainer;
+        color = AppTheme.brandBlue;
         break;
       case RequestStatus.rejected:
         label = t.statusRejected;
-        bg = scheme.errorContainer;
-        fg = scheme.onErrorContainer;
+        color = Theme.of(context).colorScheme.error;
         break;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(20),
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.withValues(alpha: 0.25), width: 1),
       ),
-      child: Text(
-        label,
-        style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
       ),
     );
   }

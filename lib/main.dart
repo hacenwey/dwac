@@ -73,8 +73,8 @@ class _Root extends StatelessWidget {
     return MaterialApp.router(
       title: 'Dwac',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(locale: settings.locale),
+      darkTheme: AppTheme.dark(locale: settings.locale),
       themeMode: settings.themeMode,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
