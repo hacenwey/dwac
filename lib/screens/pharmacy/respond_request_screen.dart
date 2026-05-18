@@ -20,9 +20,15 @@ class RespondRequestScreen extends StatefulWidget {
 
 class _RespondRequestScreenState extends State<RespondRequestScreen> {
   final _info = TextEditingController();
+  // Availability per medicine — used when the request already has a structured
+  // list of medicines from the customer.
   final Map<int, bool> _avail = {};
-  final Map<int, TextEditingController> _prices = {};
-  final TextEditingController _customMedNames = TextEditingController();
+  // For photo-only requests, the pharmacy adds available medicines one by
+  // one (same UX as the customer's manual entry).
+  final List<TextEditingController> _photoMeds = [TextEditingController()];
+  // Shortcut for photo requests: when ON, the pharmacy declares the whole
+  // prescription available without typing each medicine name.
+  bool _photoAllAvailable = false;
   bool _saving = false;
   MedicineRequest? _req;
 
@@ -30,21 +36,15 @@ class _RespondRequestScreenState extends State<RespondRequestScreen> {
     if (_req?.id == req.id) return;
     _req = req;
     _avail.clear();
-    for (final c in _prices.values) {
-      c.dispose();
-    }
-    _prices.clear();
     for (var i = 0; i < req.medicines.length; i++) {
       _avail[i] = true;
-      _prices[i] = TextEditingController();
     }
   }
 
   @override
   void dispose() {
     _info.dispose();
-    _customMedNames.dispose();
-    for (final c in _prices.values) {
+    for (final c in _photoMeds) {
       c.dispose();
     }
     super.dispose();
@@ -59,29 +59,30 @@ class _RespondRequestScreenState extends State<RespondRequestScreen> {
     final items = <MedicineAvailability>[];
     if (req.medicines.isNotEmpty) {
       for (var i = 0; i < req.medicines.length; i++) {
-        final priceStr = _prices[i]?.text.trim();
-        final price = priceStr == null || priceStr.isEmpty
-            ? null
-            : double.tryParse(priceStr.replaceAll(',', '.'));
         items.add(MedicineAvailability(
           medicineName: req.medicines[i].name,
           available: _avail[i] ?? true,
-          price: price,
         ));
       }
+    } else if (_photoAllAvailable) {
+      // Shortcut: the pharmacy validates the whole prescription as available
+      // without enumerating each item by name.
+      items.add(MedicineAvailability(
+        medicineName: t.allOrderAvailable,
+        available: true,
+      ));
     } else {
-      // photo prescription: pharmacy lists what they can provide
-      final raw = _customMedNames.text.trim();
-      if (raw.isEmpty) {
+      // photo prescription: collect the medicines the pharmacy entered.
+      for (final c in _photoMeds) {
+        final name = c.text.trim();
+        if (name.isEmpty) continue;
+        items.add(MedicineAvailability(medicineName: name, available: true));
+      }
+      if (items.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(t.fieldRequired)),
         );
         return;
-      }
-      for (final line in raw.split('\n')) {
-        final name = line.trim();
-        if (name.isEmpty) continue;
-        items.add(MedicineAvailability(medicineName: name, available: true));
       }
     }
 
@@ -222,73 +223,97 @@ class _RespondRequestScreenState extends State<RespondRequestScreen> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 8),
-                  child: Column(
+                      horizontal: 14, vertical: 10),
+                  child: Row(
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              req.medicines[i].name,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w600),
-                            ),
+                      Expanded(
+                        child: Text(
+                          req.medicines[i].name,
+                          style:
+                              const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      SegmentedButton<bool>(
+                        segments: [
+                          ButtonSegment(
+                            value: true,
+                            label: Text(t.available),
+                            icon: const Icon(Icons.check_circle_outline),
                           ),
-                          SegmentedButton<bool>(
-                            segments: [
-                              ButtonSegment(
-                                value: true,
-                                label: Text(t.available),
-                                icon:
-                                    const Icon(Icons.check_circle_outline),
-                              ),
-                              ButtonSegment(
-                                value: false,
-                                label: Text(t.unavailable),
-                                icon: const Icon(Icons.cancel_outlined),
-                              ),
-                            ],
-                            selected: {_avail[i] ?? true},
-                            onSelectionChanged: (s) => setState(() {
-                              _avail[i] = s.first;
-                            }),
-                            showSelectedIcon: false,
-                            style: const ButtonStyle(
-                              visualDensity: VisualDensity.compact,
-                            ),
+                          ButtonSegment(
+                            value: false,
+                            label: Text(t.unavailable),
+                            icon: const Icon(Icons.cancel_outlined),
                           ),
                         ],
-                      ),
-                      if (_avail[i] ?? true)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: TextField(
-                            controller: _prices[i],
-                            keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              labelText: 'Prix (MRU)',
-                              prefixIcon:
-                                  const Icon(Icons.payments_outlined),
-                              isDense: true,
-                            ),
-                          ),
+                        selected: {_avail[i] ?? true},
+                        onSelectionChanged: (s) => setState(() {
+                          _avail[i] = s.first;
+                        }),
+                        showSelectedIcon: false,
+                        style: const ButtonStyle(
+                          visualDensity: VisualDensity.compact,
                         ),
+                      ),
                     ],
                   ),
                 ),
               ),
           ] else ...[
-            Text(t.typeMedicines,
-                style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _customMedNames,
-              maxLines: 5,
-              decoration: InputDecoration(
-                hintText: '${t.medicineName} (un par ligne)',
-                alignLabelWithHint: true,
+            Card(
+              child: SwitchListTile(
+                value: _photoAllAvailable,
+                onChanged: (v) =>
+                    setState(() => _photoAllAvailable = v),
+                secondary: const Icon(Icons.done_all_rounded),
+                title: Text(t.allMedsAvailableTitle),
+                subtitle: Text(
+                  _photoAllAvailable
+                      ? t.allMedsAvailableOn
+                      : t.allMedsAvailableOff,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ),
             ),
+            if (!_photoAllAvailable) ...[
+              const SizedBox(height: 8),
+              Text(t.typeMedicines,
+                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              for (var i = 0; i < _photoMeds.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _photoMeds[i],
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: InputDecoration(
+                            labelText: '${t.medicineName} ${i + 1}',
+                            prefixIcon: const Icon(Icons.medication_outlined),
+                            isDense: true,
+                          ),
+                        ),
+                      ),
+                      if (_photoMeds.length > 1)
+                        IconButton(
+                          icon: const Icon(Icons.remove_circle_outline),
+                          onPressed: () => setState(() {
+                            _photoMeds.removeAt(i).dispose();
+                          }),
+                        ),
+                    ],
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => setState(() {
+                  _photoMeds.add(TextEditingController());
+                }),
+                icon: const Icon(Icons.add_rounded),
+                label: Text(t.addMedicine),
+              ),
+            ],
           ],
           const SizedBox(height: 16),
           TextField(

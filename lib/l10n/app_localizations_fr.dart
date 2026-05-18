@@ -264,6 +264,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get call => 'Appeler';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get allOrderAvailable => 'Tous les médicaments de l\'ordonnance';
+
+  @override
+  String get allMedsAvailableTitle => 'Tout disponible';
+
+  @override
+  String get allMedsAvailableOn =>
+      'Tous les médicaments de l\'ordonnance sont disponibles';
+
+  @override
+  String get allMedsAvailableOff =>
+      'Activez pour confirmer toute l\'ordonnance d\'un coup';
+
+  @override
   String get addressOrArea => 'Adresse / Zone';
 
   @override

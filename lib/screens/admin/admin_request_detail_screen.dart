@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/medicine_request.dart';
 import '../../models/pharmacy_response.dart';
 import '../../services/firebase_service.dart';
+import '../../widgets/contact_buttons.dart';
 import '../../widgets/prescription_image.dart';
 import '../../widgets/status_chip.dart';
 
@@ -86,6 +87,8 @@ class _Body extends StatelessWidget {
                 Text('${t.createdAt} ${df.format(req.createdAt)}',
                     style: TextStyle(
                         color: scheme.onSurfaceVariant, fontSize: 12)),
+                const SizedBox(height: 12),
+                ContactButtons(phone: req.customerPhone),
               ],
             ),
           ),

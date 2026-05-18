@@ -590,6 +590,42 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Aucun médicament} =1{1 médicament} other{{count} médicaments}}'**
   String medicineCount(int count);
 
+  /// No description provided for @call.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get call;
+
+  /// No description provided for @whatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsapp;
+
+  /// No description provided for @allOrderAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les médicaments de l\'ordonnance'**
+  String get allOrderAvailable;
+
+  /// No description provided for @allMedsAvailableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout disponible'**
+  String get allMedsAvailableTitle;
+
+  /// No description provided for @allMedsAvailableOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les médicaments de l\'ordonnance sont disponibles'**
+  String get allMedsAvailableOn;
+
+  /// No description provided for @allMedsAvailableOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activez pour confirmer toute l\'ordonnance d\'un coup'**
+  String get allMedsAvailableOff;
+
   /// No description provided for @addressOrArea.
   ///
   /// In fr, this message translates to:

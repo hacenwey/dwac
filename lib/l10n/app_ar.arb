@@ -87,6 +87,12 @@
       "count": { "type": "int" }
     }
   },
+  "call": "اتصال",
+  "whatsapp": "واتساب",
+  "allOrderAvailable": "جميع أدوية الوصفة",
+  "allMedsAvailableTitle": "الكل متوفر",
+  "allMedsAvailableOn": "جميع أدوية الوصفة متوفرة",
+  "allMedsAvailableOff": "فعّل لتأكيد كل الوصفة دفعة واحدة",
   "addressOrArea": "العنوان / المنطقة",
   "pharmacyAddress": "عنوان الصيدلية",
   "details": "التفاصيل",

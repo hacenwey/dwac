@@ -87,6 +87,12 @@
       "count": { "type": "int" }
     }
   },
+  "call": "Appeler",
+  "whatsapp": "WhatsApp",
+  "allOrderAvailable": "Tous les médicaments de l'ordonnance",
+  "allMedsAvailableTitle": "Tout disponible",
+  "allMedsAvailableOn": "Tous les médicaments de l'ordonnance sont disponibles",
+  "allMedsAvailableOff": "Activez pour confirmer toute l'ordonnance d'un coup",
   "addressOrArea": "Adresse / Zone",
   "pharmacyAddress": "Adresse de la pharmacie",
   "details": "Détails",

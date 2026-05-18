@@ -267,6 +267,24 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get call => 'اتصال';
+
+  @override
+  String get whatsapp => 'واتساب';
+
+  @override
+  String get allOrderAvailable => 'جميع أدوية الوصفة';
+
+  @override
+  String get allMedsAvailableTitle => 'الكل متوفر';
+
+  @override
+  String get allMedsAvailableOn => 'جميع أدوية الوصفة متوفرة';
+
+  @override
+  String get allMedsAvailableOff => 'فعّل لتأكيد كل الوصفة دفعة واحدة';
+
+  @override
   String get addressOrArea => 'العنوان / المنطقة';
 
   @override
