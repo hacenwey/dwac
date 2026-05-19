@@ -590,6 +590,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Aucun médicament} =1{1 médicament} other{{count} médicaments}}'**
   String medicineCount(int count);
 
+  /// No description provided for @statTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get statTotal;
+
+  /// No description provided for @statToValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À valider'**
+  String get statToValidate;
+
+  /// No description provided for @statInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get statInProgress;
+
+  /// No description provided for @statValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validées'**
+  String get statValidated;
+
   /// No description provided for @call.
   ///
   /// In fr, this message translates to:

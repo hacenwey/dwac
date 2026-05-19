@@ -264,6 +264,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get statTotal => 'Total';
+
+  @override
+  String get statToValidate => 'À valider';
+
+  @override
+  String get statInProgress => 'En cours';
+
+  @override
+  String get statValidated => 'Validées';
+
+  @override
   String get call => 'Appeler';
 
   @override

@@ -6,7 +6,9 @@ import '../../l10n/app_localizations.dart';
 import '../../models/medicine_request.dart';
 import '../../models/pharmacy_response.dart';
 import '../../services/firebase_service.dart';
+import '../../theme/app_theme.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/stat_card.dart';
 import '../../widgets/status_chip.dart';
 
 class AdminHomeScreen extends StatelessWidget {
@@ -40,27 +42,98 @@ class AdminHomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: TabBarView(
+        body: Column(
           children: [
-            _RequestsList(
-              filter: (r) => r.status == RequestStatus.responded,
-              emptyMsg: t.noPendingResponses,
-            ),
-            _RequestsList(
-              filter: (r) =>
-                  r.status == RequestStatus.underReview ||
-                  r.status == RequestStatus.pending,
-              emptyMsg: t.noRequests,
-            ),
-            _RequestsList(
-              filter: (r) =>
-                  r.status == RequestStatus.validated ||
-                  r.status == RequestStatus.rejected,
-              emptyMsg: t.noRequests,
+            const _StatsStrip(),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _RequestsList(
+                    filter: (r) => r.status == RequestStatus.responded,
+                    emptyMsg: t.noPendingResponses,
+                  ),
+                  _RequestsList(
+                    filter: (r) =>
+                        r.status == RequestStatus.underReview ||
+                        r.status == RequestStatus.pending,
+                    emptyMsg: t.noRequests,
+                  ),
+                  _RequestsList(
+                    filter: (r) =>
+                        r.status == RequestStatus.validated ||
+                        r.status == RequestStatus.rejected,
+                    emptyMsg: t.noRequests,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _StatsStrip extends StatelessWidget {
+  const _StatsStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    return StreamBuilder<List<MedicineRequest>>(
+      stream: FirebaseService.instance.requestsStream,
+      initialData: FirebaseService.instance.getRequests(),
+      builder: (context, snap) {
+        final all = snap.data ?? const <MedicineRequest>[];
+        final total = all.length;
+        final toValidate =
+            all.where((r) => r.status == RequestStatus.responded).length;
+        final inProgress = all
+            .where((r) =>
+                r.status == RequestStatus.underReview ||
+                r.status == RequestStatus.pending)
+            .length;
+        final validated =
+            all.where((r) => r.status == RequestStatus.validated).length;
+
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: GridView.count(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 2.2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              StatCard(
+                icon: Icons.inventory_2_outlined,
+                value: '$total',
+                label: t.statTotal,
+                accent: AppTheme.brandBlueDark,
+              ),
+              StatCard(
+                icon: Icons.pending_actions_outlined,
+                value: '$toValidate',
+                label: t.statToValidate,
+                accent: AppTheme.brandGreen,
+              ),
+              StatCard(
+                icon: Icons.hourglass_top_rounded,
+                value: '$inProgress',
+                label: t.statInProgress,
+                accent: AppTheme.brandGreenLight,
+              ),
+              StatCard(
+                icon: Icons.verified_outlined,
+                value: '$validated',
+                label: t.statValidated,
+                accent: AppTheme.brandBlue,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

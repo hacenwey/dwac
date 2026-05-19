@@ -267,6 +267,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get statTotal => 'الإجمالي';
+
+  @override
+  String get statToValidate => 'بانتظار التحقق';
+
+  @override
+  String get statInProgress => 'قيد المعالجة';
+
+  @override
+  String get statValidated => 'مؤكدة';
+
+  @override
   String get call => 'اتصال';
 
   @override

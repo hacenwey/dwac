@@ -87,6 +87,10 @@
       "count": { "type": "int" }
     }
   },
+  "statTotal": "الإجمالي",
+  "statToValidate": "بانتظار التحقق",
+  "statInProgress": "قيد المعالجة",
+  "statValidated": "مؤكدة",
   "call": "اتصال",
   "whatsapp": "واتساب",
   "allOrderAvailable": "جميع أدوية الوصفة",

@@ -87,6 +87,10 @@
       "count": { "type": "int" }
     }
   },
+  "statTotal": "Total",
+  "statToValidate": "À valider",
+  "statInProgress": "En cours",
+  "statValidated": "Validées",
   "call": "Appeler",
   "whatsapp": "WhatsApp",
   "allOrderAvailable": "Tous les médicaments de l'ordonnance",
