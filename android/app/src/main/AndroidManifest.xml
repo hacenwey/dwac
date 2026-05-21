@@ -1,8 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.CAMERA"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <!--
+        READ_MEDIA_IMAGES / READ_EXTERNAL_STORAGE volontairement absentes :
+        image_picker utilise le Photo Picker système Android (introduit en
+        Android 13, rétroporté via Google Play services jusqu'à Android 4.4)
+        qui n'exige aucune permission de lecture. Cf. policy Play Store sur
+        l'accès aux médias.
+    -->
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <application
         android:label="Dwac"

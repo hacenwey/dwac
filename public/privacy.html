@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dwac — Politique de confidentialité · سياسة الخصوصية</title>
+  <style>
+    :root {
+      --brand-blue: #0A73D9;
+      --brand-green: #18B52B;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --bg: #F9FAFB;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+    .lang-switch button {
+      border: 1px solid var(--border);
+      background: white;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lang-switch button.active {
+      background: var(--brand-blue);
+      color: white;
+      border-color: var(--brand-blue);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--brand-blue), var(--brand-green));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    h2 {
+      margin-top: 32px;
+      font-size: 18px;
+      color: var(--brand-blue);
+    }
+    p, li { font-size: 15px; }
+    a { color: var(--brand-blue); }
+    .updated { color: var(--muted); font-size: 13px; }
+    .ar { direction: rtl; text-align: right; font-family: "Tahoma", "Segoe UI", sans-serif; }
+    .ar h1, .ar h2 { text-align: right; }
+    .hide { display: none; }
+    code {
+      background: white;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-switch">
+      <button id="btn-fr" class="active" onclick="setLang('fr')">Français</button>
+      <button id="btn-ar" onclick="setLang('ar')">العربية</button>
+    </div>
+
+    <!-- ====================== FRENCH ====================== -->
+    <section id="fr">
+      <div class="header">
+        <div class="logo">D</div>
+        <div>
+          <h1>Politique de confidentialité — Dwac</h1>
+          <div class="updated">Dernière mise à jour : 19 mai 2026</div>
+        </div>
+      </div>
+
+      <p>Dwac (« nous », « l'app ») est une application mobile mauritanienne qui met
+      en relation les clients souhaitant trouver un médicament avec les pharmacies
+      locales. La présente politique décrit quelles données nous traitons, dans
+      quel but, et avec qui elles sont partagées.</p>
+
+      <h2>1. Données collectées</h2>
+      <ul>
+        <li><strong>Numéro de téléphone du client</strong> — sert d'identifiant
+          unique anonyme. Aucun nom, adresse ou compte n'est requis.</li>
+        <li><strong>Photo d'ordonnance</strong> (optionnel) — l'utilisateur peut
+          envoyer une photo de sa prescription pour la transmettre aux pharmacies.</li>
+        <li><strong>Liste manuelle de médicaments</strong> (alternative à la photo)
+          — saisie librement par le client.</li>
+        <li><strong>Compte pharmacie / administrateur</strong> — pour les comptes
+          professionnels : nom de la pharmacie, téléphone, adresse, mot de passe
+          (stocké hashé avec PBKDF2-HMAC-SHA256, jamais en clair).</li>
+        <li><strong>Métadonnées techniques</strong> — date/heure de la demande,
+          statut de traitement.</li>
+      </ul>
+
+      <h2>2. Finalité</h2>
+      <ul>
+        <li>Mettre en relation client et pharmacies pour vérifier la disponibilité
+          d'un médicament.</li>
+        <li>Permettre à l'administrateur de modérer les réponses avant qu'elles
+          n'atteignent le client.</li>
+        <li>Permettre à l'administrateur de contacter le client par appel ou
+          WhatsApp pour finaliser la demande.</li>
+      </ul>
+      <p>Aucune donnée n'est utilisée à des fins publicitaires, de profilage,
+      ou revendue à un tiers.</p>
+
+      <h2>3. Hébergement</h2>
+      <ul>
+        <li><strong>Cloud Firestore (Google)</strong> — base de données des
+          demandes, réponses et comptes professionnels.</li>
+        <li><strong>Cloudinary</strong> — stockage sécurisé HTTPS des photos
+          d'ordonnance.</li>
+      </ul>
+      <p>Ces deux services appliquent leurs propres politiques de sécurité
+      (chiffrement au repos et en transit).</p>
+
+      <h2>4. Durée de conservation</h2>
+      <p>Les demandes et leurs réponses sont conservées tant qu'elles présentent
+      un intérêt opérationnel. L'utilisateur peut demander la suppression de ses
+      données en nous contactant (voir section 7).</p>
+
+      <h2>5. Identifiant publicitaire</h2>
+      <p>L'application <strong>n'utilise pas</strong> l'identifiant publicitaire
+      Android (advertising ID). Aucun SDK publicitaire n'est intégré.</p>
+
+      <h2>6. Permissions Android</h2>
+      <ul>
+        <li><code>INTERNET</code> — communication avec les serveurs Firebase et
+          Cloudinary.</li>
+        <li><code>CAMERA</code> — uniquement quand l'utilisateur choisit de
+          prendre une photo de l'ordonnance dans l'app.</li>
+      </ul>
+      <p>L'accès à la galerie photo utilise le <em>Photo Picker système Android</em>
+      qui ne nécessite aucune permission.</p>
+
+      <h2>7. Vos droits</h2>
+      <p>Conformément aux principes généraux de protection des données, vous
+      disposez d'un droit d'accès, de rectification et de suppression de vos
+      données. Pour exercer ce droit, contactez-nous au numéro indiqué dans
+      l'application.</p>
+
+      <h2>8. Contact</h2>
+      <p>Téléphone : <strong>44394746</strong></p>
+
+      <h2>9. Modifications</h2>
+      <p>Cette politique peut être mise à jour. La date de dernière mise à jour
+      figure en tête de page.</p>
+    </section>
+
+    <!-- ====================== ARABIC ====================== -->
+    <section id="ar" class="ar hide">
+      <div class="header">
+        <div class="logo">د</div>
+        <div>
+          <h1>سياسة الخصوصية — دوائك</h1>
+          <div class="updated">آخر تحديث: 19 مايو 2026</div>
+        </div>
+      </div>
+
+      <p>تطبيق دوائك (المشار إليه فيما يلي بـ«التطبيق») هو تطبيق موريتاني يربط
+      بين الزبائن الباحثين عن دواء والصيدليات المحلية. توضح هذه السياسة البيانات
+      التي نعالجها، والغرض منها، ومع من يتم تبادلها.</p>
+
+      <h2>١. البيانات المُجمَّعة</h2>
+      <ul>
+        <li><strong>رقم هاتف الزبون</strong> — يُستخدم كمُعرّف وحيد. لا يُطلب
+          اسم ولا عنوان ولا إنشاء حساب.</li>
+        <li><strong>صورة الوصفة الطبية</strong> (اختياري) — يمكن للمستخدم
+          إرسال صورة الوصفة لتوصيلها للصيدليات.</li>
+        <li><strong>قائمة يدوية للأدوية</strong> (بديلًا عن الصورة) — يُدخلها
+          الزبون بنفسه.</li>
+        <li><strong>حساب الصيدلية / المشرف</strong> — للحسابات المهنية: اسم
+          الصيدلية، الهاتف، العنوان، كلمة المرور (مخزنة بصيغة hash مع
+          PBKDF2-HMAC-SHA256، وليس نصًا صريحًا).</li>
+        <li><strong>بيانات تقنية</strong> — تاريخ ووقت الطلب، وحالة المعالجة.</li>
+      </ul>
+
+      <h2>٢. الغرض من المعالجة</h2>
+      <ul>
+        <li>الربط بين الزبون والصيدليات للتحقق من توفر الدواء.</li>
+        <li>السماح للمشرف بالتحقق من ردود الصيدليات قبل إيصالها للزبون.</li>
+        <li>السماح للمشرف بالتواصل مع الزبون عبر الاتصال أو واتساب لاستكمال
+          الطلب.</li>
+      </ul>
+      <p>لا تُستخدم أيٌّ من هذه البيانات لأغراض إعلانية أو تنميط، ولا تُباع
+      لأي طرف ثالث.</p>
+
+      <h2>٣. التخزين</h2>
+      <ul>
+        <li><strong>Cloud Firestore (جوجل)</strong> — قاعدة بيانات الطلبات
+          والردود والحسابات المهنية.</li>
+        <li><strong>Cloudinary</strong> — تخزين آمن عبر HTTPS لصور الوصفات.</li>
+      </ul>
+
+      <h2>٤. مدة الاحتفاظ</h2>
+      <p>تُحفظ الطلبات وردودها طالما كان لها استخدام تشغيلي. يمكن للمستخدم
+      طلب حذف بياناته بالتواصل معنا (انظر القسم ٧).</p>
+
+      <h2>٥. المعرّف الإعلاني</h2>
+      <p>التطبيق <strong>لا يستخدم</strong> المعرّف الإعلاني لنظام أندرويد.
+      ولا يحتوي على أي حزمة برمجية إعلانية.</p>
+
+      <h2>٦. صلاحيات أندرويد</h2>
+      <ul>
+        <li><code>INTERNET</code> — للتواصل مع خوادم Firebase وCloudinary.</li>
+        <li><code>CAMERA</code> — فقط عندما يختار المستخدم التقاط صورة الوصفة
+          داخل التطبيق.</li>
+      </ul>
+      <p>الوصول إلى معرض الصور يستخدم <em>Photo Picker</em> المدمج في النظام،
+      ولا يتطلب أي صلاحية.</p>
+
+      <h2>٧. حقوقكم</h2>
+      <p>وفقًا للمبادئ العامة لحماية البيانات، لكم الحق في الاطلاع على بياناتكم
+      وتصحيحها وحذفها. لممارسة هذا الحق، تواصلوا معنا على الرقم المذكور في
+      التطبيق.</p>
+
+      <h2>٨. التواصل</h2>
+      <p>الهاتف: <strong>44394746</strong></p>
+
+      <h2>٩. التعديلات</h2>
+      <p>قد يتم تحديث هذه السياسة. يُذكر تاريخ آخر تحديث في أعلى الصفحة.</p>
+    </section>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('fr').classList.toggle('hide', lang !== 'fr');
+      document.getElementById('ar').classList.toggle('hide', lang !== 'ar');
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    }
+    // Auto-detect browser locale
+    if ((navigator.language || '').toLowerCase().startsWith('ar')) setLang('ar');
+  </script>
+</body>
+</html>
